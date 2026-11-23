@@ -7,7 +7,7 @@ cd "$BASE_DIR"
 echo "=== MPI Job Runner ==="
 echo ""
 
-echo "[1/2] Starting master server on port 8000..."
+echo "[1/2] Starting master server on port ${MASTER_PORT:-8000}..."
 python -m master.app &
 MASTER_PID=$!
 sleep 2

@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import uvicorn
@@ -105,7 +106,9 @@ def worker_ping(rank: int, host: str):
 
 
 def main():
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    host = os.getenv("MASTER_HOST", "0.0.0.0")
+    port = int(os.getenv("MASTER_PORT", "8000"))
+    uvicorn.run(app, host=host, port=port)
 
 
 if __name__ == "__main__":

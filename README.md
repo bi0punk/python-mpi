@@ -26,7 +26,7 @@ Sistema de cola de tareas distribuidas con MPI y dashboard web. Laboratorio educ
 - **Cola de tareas distribuidas**: encola tareas vía REST, ejecuta con MPI.
 - **Dashboard web**: monitoreo en tiempo real con Chart.js (speedup, estado).
 - **Algoritmos paralelizados**: `primes`, `pi_monte_carlo`, `stress`.
-- **Comparación de rendimiento**: speedup single vs. distribuido.
+- **Comparación de rendimiento**: campo `speedup` en el resultado (hoy placeholder `1.0`; baseline secuencial pendiente).
 - **Extensible**: arquitectura plugin para agregar algoritmos fácilmente.
 - **Hostfile MPI**: soporte multi-nodo con `machines`.
 
@@ -239,6 +239,10 @@ Abrir [http://localhost:8000](http://localhost:8000).
   "completed_at": "2025-05-22T12:00:01+00:00"
 }
 ```
+
+> **Nota:** `speedup` es actualmente un placeholder (`1.0`). El cálculo real requiere una
+> medición secuencial de referencia, todavía pendiente en el roadmap. La respuesta anterior
+> muestra el campo tal como lo devuelve hoy el coordinator.
 
 ### Cómo agregar un nuevo algoritmo
 
